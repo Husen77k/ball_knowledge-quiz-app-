@@ -1,0 +1,1184 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* ========================================
+   1. GLOBAL VARIABLES
+======================================== */
+
+:root {
+    --background: #080d0b;
+    --accent: #c4f86a;
+    --accent-light: #e5ffb8;
+    --text: #f5f7f5;
+    --muted: #9baaa1;
+    --glass: rgba(255, 255, 255, 0.05);
+    --border: rgba(255, 255, 255, 0.12);
+
+    --correct: #4ade80;
+    --wrong: #f87171;
+    --unanswered: #fbbf24;
+}
+
+/* ========================================
+   2. RESET & BACKGROUND
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--text);
+
+    background:
+        radial-gradient(ellipse at 10% 10%, #294c30 0%, transparent 40%),
+        radial-gradient(ellipse at 90% 80%, #163b30 0%, transparent 40%),
+        radial-gradient(ellipse at 90% 5%, #303d19 0%, transparent 30%),
+        var(--background);
+
+    background-attachment: fixed;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background-image:
+        linear-gradient(#ffffff05 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff05 1px, transparent 1px);
+
+    background-size: 50px 50px;
+    mask-image: linear-gradient(black, transparent);
+    pointer-events: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+/* ========================================
+   3. NAVIGATION
+======================================== */
+
+.navbar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    max-width: 1100px;
+    margin: 18px auto;
+    padding: 16px 26px;
+
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+
+    box-shadow:
+        inset 0 1px 0 #ffffff18,
+        0 10px 40px #00000025;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -1.3px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.badge {
+    padding: 8px 15px;
+    border: 1px solid #c4f86a30;
+    border-radius: 50px;
+
+    background: #c4f86a0c;
+    color: var(--accent);
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+/* ========================================
+   4. MAIN CONTAINER & INTRO
+======================================== */
+
+.container {
+    position: relative;
+    max-width: 760px;
+    margin: 35px auto 25px;
+    padding: 0 20px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 26px;
+}
+
+.tagline {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.intro h1 {
+    font-size: clamp(36px, 6vw, 56px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -2.8px;
+    margin: 12px 0;
+}
+
+.intro h1 span {
+    background: linear-gradient(
+        135deg,
+        #edffcb,
+        #91d63e
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+
+    filter: drop-shadow(0 0 20px #c4f86a30);
+}
+
+.intro p:not(.tagline) {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ========================================
+   5. LIQUID GLASS CARD
+======================================== */
+
+.quiz-card {
+    position: relative;
+    padding: 28px;
+    border-radius: 28px;
+    border: 1px solid var(--border);
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.10),
+        rgba(255, 255, 255, 0.025)
+    );
+
+    backdrop-filter: blur(40px) saturate(150%);
+    -webkit-backdrop-filter: blur(40px) saturate(150%);
+
+    box-shadow:
+        0 30px 80px #00000050,
+        inset 0 1px 1px #ffffff25,
+        inset 0 -1px 1px #ffffff08;
+
+    overflow: hidden;
+    animation: screenIn 0.45s ease;
+}
+
+.quiz-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffffff80,
+        transparent
+    );
+
+    pointer-events: none;
+}
+
+@keyframes screenIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   6. START SCREEN
+======================================== */
+
+#start-screen {
+    text-align: center;
+    padding: 40px 30px;
+}
+
+.screen-label {
+    display: inline-block;
+    padding: 7px 15px;
+    margin-bottom: 20px;
+
+    border: 1px solid #c4f86a30;
+    border-radius: 50px;
+    background: #c4f86a0c;
+
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+#start-screen h2,
+#results h2 {
+    font-size: clamp(28px, 5vw, 38px);
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.screen-description {
+    max-width: 440px;
+    margin: 0 auto;
+
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+/* ========================================
+   7. STATISTICS CARDS
+======================================== */
+
+.quiz-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 30px 0;
+}
+
+.stat-box {
+    padding: 24px 10px;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff0c,
+        #ffffff03
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    box-shadow: inset 0 1px 0 #ffffff10;
+    transition: transform 0.25s ease;
+}
+
+.stat-box:hover {
+    transform: translateY(-4px);
+}
+
+.stat-box i {
+    color: var(--accent);
+    font-size: 23px;
+    margin-bottom: 14px;
+}
+
+.stat-box h3 {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 5px;
+}
+
+.stat-box p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ========================================
+   8. PRIMARY BUTTONS
+======================================== */
+
+.primary-btn,
+#next-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 14px 26px;
+
+    background: linear-gradient(
+        135deg,
+        #e3ffb1,
+        #a5df49
+    );
+
+    color: #142008;
+    border: 1px solid #e5ffb8;
+    border-radius: 50px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    box-shadow:
+        inset 0 2px 1px #ffffff70,
+        0 5px 25px #c4f86a25;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        filter 0.25s ease;
+}
+
+.primary-btn {
+    min-width: 220px;
+    min-height: 50px;
+}
+
+.primary-btn:hover:not(:disabled),
+#next-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px #c4f86a45;
+    filter: brightness(1.06);
+}
+
+.primary-btn:active:not(:disabled),
+#next-btn:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+/* ========================================
+   9. QUIZ HEADER & TIMERS
+======================================== */
+
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+#category {
+    display: inline-block;
+    padding: 8px 13px;
+
+    background: #c4f86a0c;
+    border: 1px solid #c4f86a25;
+    border-radius: 50px;
+
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.timers {
+    display: flex;
+    gap: 10px;
+}
+
+.timer-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 88px;
+    padding: 10px 14px;
+
+    background: #ffffff06;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    box-shadow: inset 0 1px 0 #ffffff10;
+}
+
+.timer-box small {
+    color: var(--muted);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+#timer,
+#total-timer {
+    font-size: 22px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+#timer {
+    color: var(--accent);
+}
+
+#total-timer {
+    color: var(--text);
+}
+
+/* ========================================
+   10. SCORE & PROGRESS BAR
+======================================== */
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+#score {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.progress-bar {
+    height: 6px;
+    border-radius: 20px;
+    background: #ffffff0c;
+    overflow: hidden;
+}
+
+#progress {
+    width: 5%;
+    height: 100%;
+    border-radius: inherit;
+
+    background: linear-gradient(
+        90deg,
+        #75b92c,
+        #d5ff94
+    );
+
+    box-shadow: 0 0 15px #c4f86a60;
+    transition: width 0.4s ease;
+}
+
+/* ========================================
+   11. QUESTION
+======================================== */
+
+#question {
+    font-size: clamp(20px, 3vw, 25px);
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: -0.6px;
+    margin: 24px 0 20px;
+}
+
+/* ========================================
+   12. ANSWER OPTIONS
+======================================== */
+
+.options {
+    display: grid;
+    gap: 11px;
+}
+
+.option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    width: 100%;
+    min-height: 56px;
+    padding: 12px 16px;
+
+    background: linear-gradient(
+        135deg,
+        #ffffff09,
+        #ffffff03
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-align: left;
+
+    box-shadow: inset 0 1px 0 #ffffff08;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Option letters generated entirely using CSS */
+
+.option::before {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 32px;
+    height: 32px;
+
+    background: #ffffff08;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: all 0.2s ease;
+}
+
+.option:nth-child(1)::before {
+    content: "A";
+}
+
+.option:nth-child(2)::before {
+    content: "B";
+}
+
+.option:nth-child(3)::before {
+    content: "C";
+}
+
+.option:nth-child(4)::before {
+    content: "D";
+}
+
+.option:hover:not(:disabled):not(.correct):not(.wrong) {
+    transform: translateY(-2px);
+    background: #c4f86a0a;
+    border-color: #c4f86a70;
+    box-shadow: 0 8px 25px #00000020;
+}
+
+.option:hover:not(:disabled):not(.correct):not(.wrong)::before {
+    background: var(--accent);
+    color: #142008;
+    border-color: transparent;
+}
+
+.option:active:not(:disabled) {
+    transform: scale(0.985);
+}
+
+/* ========================================
+   13. ANSWER FEEDBACK
+======================================== */
+
+.option.selected {
+    background: #c4f86a12;
+    border-color: var(--accent);
+}
+
+.option.correct {
+    background: linear-gradient(
+        135deg,
+        #22c55e25,
+        #22c55e08
+    );
+
+    border-color: var(--correct);
+    color: #86efac;
+    box-shadow: 0 0 20px #22c55e12;
+}
+
+.option.correct::before {
+    content: "✓";
+    background: var(--correct);
+    color: #052e16;
+    border-color: transparent;
+}
+
+.option.wrong {
+    background: linear-gradient(
+        135deg,
+        #ef444425,
+        #ef444408
+    );
+
+    border-color: var(--wrong);
+    color: #fca5a5;
+    box-shadow: 0 0 20px #ef444412;
+}
+
+.option.wrong::before {
+    content: "✕";
+    background: var(--wrong);
+    color: #450a0a;
+    border-color: transparent;
+}
+
+/* ========================================
+   14. QUIZ FOOTER
+======================================== */
+
+.quiz-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 24px;
+}
+
+.quiz-footer span {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.2px;
+}
+
+/* ========================================
+   15. RESULTS SCREEN
+======================================== */
+
+#results {
+    text-align: center;
+    padding: 35px 28px;
+}
+
+.result-icon {
+    display: grid;
+    place-items: center;
+
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 20px;
+
+    background: radial-gradient(
+        circle at 30% 20%,
+        #c4f86a30,
+        #c4f86a08
+    );
+
+    border: 1px solid #c4f86a40;
+    border-radius: 25px;
+
+    color: var(--accent);
+    font-size: 34px;
+
+    box-shadow:
+        inset 0 1px 0 #ffffff25,
+        0 0 35px #c4f86a15;
+}
+
+.score-display {
+    margin: 25px 0 10px;
+}
+
+.score-display p {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+#final-score {
+    margin-top: 8px;
+
+    font-size: clamp(60px, 10vw, 84px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -5px;
+
+    background: linear-gradient(
+        135deg,
+        #edffcb,
+        #a0db47
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+
+    filter: drop-shadow(0 0 20px #c4f86a20);
+}
+
+/* Result statistics */
+
+.correct-stat {
+    border-color: #4ade8035;
+    background: #22c55e08;
+}
+
+.correct-stat i,
+.correct-stat h3 {
+    color: var(--correct);
+}
+
+.wrong-stat {
+    border-color: #f8717135;
+    background: #ef444408;
+}
+
+.wrong-stat i,
+.wrong-stat h3 {
+    color: var(--wrong);
+}
+
+.unanswered-stat {
+    border-color: #fbbf2435;
+    background: #fbbf2408;
+}
+
+.unanswered-stat i,
+.unanswered-stat h3 {
+    color: var(--unanswered);
+}
+.verdict {
+    margin: 24px 0;
+    padding: 22px;
+    background: rgba(196, 248, 106, 0.06);
+    border: 1px solid #c4f86a40;
+    border-radius: 18px;
+    animation: verdictIn 0.8s ease;
+}
+
+.verdict span {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+#taunt {
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-top: 12px;
+}
+
+@keyframes verdictIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+/* ========================================
+   16. PAGE FOOTER
+======================================== */
+
+footer {
+    margin-top: 26px;
+    padding-bottom: 15px;
+
+    text-align: center;
+    color: var(--muted);
+
+    font-size: 9px;
+    letter-spacing: 2.5px;
+}
+
+/* ========================================
+   17. TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 1140px) {
+    .navbar {
+        margin: 16px 20px;
+    }
+}
+
+/* ========================================
+   18. MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        background-attachment: scroll;
+    }
+
+    .navbar {
+        margin: 12px;
+        padding: 13px 16px;
+        border-radius: 16px;
+    }
+
+    .logo {
+        font-size: 18px;
+        letter-spacing: -1px;
+    }
+
+    .badge {
+        font-size: 8px;
+        letter-spacing: 1px;
+        padding: 7px 10px;
+    }
+
+    .container {
+        margin-top: 26px;
+        padding: 0 12px;
+    }
+
+    .intro {
+        margin-bottom: 22px;
+    }
+
+    .intro h1 {
+        font-size: 36px;
+        letter-spacing: -1.8px;
+    }
+
+    .intro p:not(.tagline) {
+        font-size: 12px;
+    }
+
+    .tagline {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .quiz-card {
+        padding: 18px;
+        border-radius: 22px;
+    }
+
+    #start-screen,
+    #results {
+        padding: 28px 16px;
+    }
+
+    .screen-description {
+        font-size: 13px;
+    }
+
+    .quiz-stats {
+        gap: 8px;
+        margin: 24px 0;
+    }
+
+    .stat-box {
+        padding: 18px 5px;
+        border-radius: 14px;
+    }
+
+    .stat-box i {
+        font-size: 19px;
+        margin-bottom: 10px;
+    }
+
+    .stat-box h3 {
+        font-size: 25px;
+    }
+
+    .stat-box p {
+        font-size: 10px;
+    }
+
+    .quiz-header {
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+
+    #category {
+        font-size: 10px;
+        padding: 7px 10px;
+    }
+
+    .timers {
+        gap: 6px;
+    }
+
+    .timer-box {
+        min-width: 65px;
+        padding: 9px 7px;
+        border-radius: 12px;
+    }
+
+    .timer-box small {
+        font-size: 7px;
+        letter-spacing: 0.5px;
+    }
+
+    #timer,
+    #total-timer {
+        font-size: 18px;
+    }
+
+    #question {
+        font-size: 20px;
+        margin: 22px 0 18px;
+    }
+
+    .options {
+        gap: 10px;
+    }
+
+    .option {
+        min-height: 54px;
+        padding: 11px;
+        gap: 10px;
+        font-size: 14px;
+        border-radius: 12px;
+    }
+
+    .option::before {
+        width: 28px;
+        height: 28px;
+        font-size: 12px;
+        border-radius: 7px;
+    }
+
+    .quiz-footer {
+        flex-direction: column-reverse;
+        gap: 14px;
+    }
+
+    #next-btn,
+    .primary-btn {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #final-score {
+        font-size: 65px;
+        letter-spacing: -3px;
+    }
+
+    footer {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .quiz-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .timers {
+        width: 100%;
+    }
+
+    .timer-box {
+        flex: 1;
+    }
+}
+
+/* ========================================
+   19. ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+/* Fixed question area */
+#question {
+    height: 100px;
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    overflow-y: auto;
+}
+
+/* Fixed answer boxes */
+.options {
+    display: grid;
+    grid-template-rows: repeat(4, 65px);
+    gap: 10px;
+}
+
+.option {
+    width: 100%;
+    height: 65px;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+/* Fixed statistics boxes */
+.stat-box {
+    height: 130px;
+    min-height: 0;
+}
+
+/* Fixed timer boxes */
+.timer-box {
+    width: 90px;
+    height: 65px;
+}
+
+/* Fixed verdict box */
+.verdict {
+    height: 150px;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    #question {
+        height: 120px;
+    }
+
+    .options {
+        grid-template-rows: repeat(4, 75px);
+    }
+
+    .option {
+        height: 75px;
+    }
+
+    .timer-box {
+        width: 70px;
+        height: 60px;
+    }
+
+    .stat-box {
+        height: 110px;
+    }
+
+    .verdict {
+        height: 170px;
+    }
+}/* Compact results screen */
+
+#results {
+    padding: 22px 26px;
+    min-height: 0;
+}
+
+#results .screen-label {
+    margin-bottom: 12px;
+}
+
+#results .result-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+    border-radius: 14px;
+    margin: 0 auto 10px;
+}
+
+#results h2 {
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+#results .screen-description {
+    font-size: 12px;
+}
+
+#results .score-display {
+    margin: 14px 0;
+}
+
+#final-score {
+    font-size: 58px;
+    margin-top: 4px;
+    letter-spacing: -3px;
+}
+
+/* Compact taunt box */
+
+#results .verdict {
+    height: auto;
+    min-height: 90px;
+    margin: 14px 0;
+    padding: 14px;
+    border-radius: 14px;
+}
+
+#taunt {
+    font-size: 16px;
+    margin-top: 8px;
+    line-height: 1.4;
+}
+
+/* Compact statistics */
+
+#results .quiz-stats {
+    margin: 14px 0;
+    gap: 10px;
+}
+
+#results .stat-box {
+    height: 85px;
+    min-height: 0;
+    padding: 8px;
+    border-radius: 14px;
+}
+
+#results .stat-box i {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+#results .stat-box h3 {
+    font-size: 24px;
+    margin-bottom: 2px;
+}
+
+#results .stat-box p {
+    font-size: 11px;
+}
+
+#restart-btn {
+    min-height: 42px;
+    padding: 10px 24px;
+}
+
+@media (max-width: 600px) {
+    #results {
+        padding: 18px 14px;
+    }
+
+    #final-score {
+        font-size: 48px;
+    }
+
+    #taunt {
+        font-size: 14px;
+    }
+}

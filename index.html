@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Ball Knowledge</title>
+
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/all.min.css" />
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="logo">BALL<span>KNOWLEDGE.</span></div>
+      <div class="badge">FOOTBALL QUIZ</div>
+    </nav>
+
+    <main class="container">
+      <div class="intro">
+        <p class="tagline">THE BEAUTIFUL GAME</p>
+        <h1>Do you know <span>ball?</span></h1>
+        <p>Everyone watches football. Not everyone understands it.</p>
+      </div>
+
+      <!-- START SCREEN -->
+
+      <section class="quiz-card" id="start-screen">
+        <div class="screen-label">PRE-MATCH</div>
+
+        <h2>Think you know ball?</h2>
+        <p class="screen-description">
+          From football heritage to tactical intelligence.
+          It's time to prove your ball knowledge.
+        </p>
+
+        <div class="quiz-stats">
+          <div class="stat-box">
+            <i class="fa-solid fa-futbol"></i>
+            <h3>20</h3>
+            <p>Questions</p>
+          </div>
+
+          <div class="stat-box">
+            <i class="fa-solid fa-stopwatch"></i>
+            <h3>15s</h3>
+            <p>Per Question</p>
+          </div>
+
+          <div class="stat-box">
+            <i class="fa-solid fa-clock"></i>
+            <h3>5m</h3>
+            <p>Total Time</p>
+          </div>
+        </div>
+
+        <button id="start-btn" class="primary-btn">
+          Kick Off <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </section>
+
+      <!-- QUIZ SCREEN -->
+
+      <section class="quiz-card" id="quiz" style="display: none">
+        <div class="quiz-header">
+          <span id="category">Football Knowledge</span>
+
+          <div class="timers">
+            <div class="timer-box">
+              <small>QUESTION</small>
+              <span id="timer">15</span>
+            </div>
+
+            <div class="timer-box">
+              <small>TOTAL TIME</small>
+              <span id="total-timer">05:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-info">
+          <span id="question-count">Question 1 of 20</span>
+          <span id="score">Score: 0</span>
+        </div>
+
+        <div class="progress-bar">
+          <div id="progress"></div>
+        </div>
+
+        <h2 id="question">Loading question...</h2>
+
+        <div id="options" class="options">
+          <button class="option">Option A</button>
+          <button class="option">Option B</button>
+          <button class="option">Option C</button>
+          <button class="option">Option D</button>
+        </div>
+
+        <div class="quiz-footer">
+          <span>PROVE YOUR BALL KNOWLEDGE.</span>
+          <button id="next-btn">Next Question →</button>
+        </div>
+      </section>
+
+      <!-- RESULTS SCREEN -->
+
+      <section class="quiz-card" id="results" style="display: none">
+        <div class="screen-label">MATCH COMPLETED</div>
+
+        <div class="result-icon">
+          <i class="fa-solid fa-trophy"></i>
+        </div>
+
+        <h2>Full Time!</h2>
+
+        <p class="screen-description">
+          The final whistle has blown. Here's your performance.
+        </p>
+
+        <div class="score-display">
+          <p>YOUR FINAL SCORE</p>
+          <h1 id="final-score">0/20</h1>
+        </div><div class="verdict">
+    <span>⚠ POST-MATCH VERDICT</span>
+    <p id="taunt"></p>
+</div>
+        
+        <div class="quiz-stats">
+          <div class="stat-box correct-stat">
+            <i class="fa-solid fa-circle-check"></i>
+            <h3 id="correct-count">0</h3>
+            <p>Correct</p>
+          </div>
+
+          <div class="stat-box wrong-stat">
+            <i class="fa-solid fa-circle-xmark"></i>
+            <h3 id="wrong-count">0</h3>
+            <p>Wrong</p>
+          </div>
+
+          <div class="stat-box unanswered-stat">
+            <i class="fa-solid fa-circle-question"></i>
+            <h3 id="unanswered-count">0</h3>
+            <p>Unanswered</p>
+          </div>
+        </div>
+
+        <button id="restart-btn" class="primary-btn">
+          <i class="fa-solid fa-rotate-right"></i>
+          Play Again
+        </button>
+      </section>
+
+      <footer>BUILT FOR THE LOVE OF THE GAME.</footer>
+    </main>
+
+    <script src="./js/index.js"></script>
+  </body>
+</html>
